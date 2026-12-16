@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Allan Mwanga, full-stack developer and freelancer. Builder of ACPS HUB: smart solutions for better communities.">
+<meta name="description" content="Allan Mwanga, full-stack developer. Builder of ACPS HUB: smart solutions for better communities.">
 <title>Allan Mwanga_Hub</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -62,10 +62,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* ---------- Top bar ---------- */
 nav.top { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; padding-block: 24px; font-family: var(--mono); font-size: 13px; }
+nav.top .gh { color: var(--muted); text-decoration: none; }
+nav.top .gh:hover { color: var(--accent); }
 nav.top .mark { color: var(--accent); text-decoration: none; font-weight: 500; }
-.chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; }
-.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 0 rgba(63,216,200,.6); animation: ping2 2s infinite; }
-@keyframes ping2 { 70% { box-shadow: 0 0 0 10px rgba(63,216,200,0); } 100% { box-shadow: 0 0 0 0 rgba(63,216,200,0); } }
 
 /* ---------- Views ---------- */
 .view.enter { animation: rise .4s ease both; }
@@ -85,19 +84,29 @@ h1 span { color: var(--accent); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 500; }
 .btn.primary:hover { filter: brightness(1.08); }
 
-.code { border: 1px solid var(--line); border-radius: 12px; background: rgba(8, 12, 22, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); min-width: 0; }
-.code-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.code-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a3148; }
-.code-bar i:nth-child(1) { background: #ff6b6b; } .code-bar i:nth-child(2) { background: var(--accent); } .code-bar i:nth-child(3) { background: var(--accent2); }
-.code-bar span { margin-left: 8px; }
-.code pre { margin: 0; padding: 18px 20px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.75; color: var(--fg); }
-.code .k { color: var(--accent2); } .code .p { color: var(--accent); } .code .s { color: #9fe3b0; }
+.profile { padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 24px 60px rgba(0,0,0,.35); min-width: 0; }
+.profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.avatar { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), #ff8a47); }
+.pname { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.2; margin: 0; }
+.prole { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.profile ul { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+.profile li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.profile li span:first-child { color: var(--muted); font-family: var(--mono); font-size: 12.5px; }
+.profile li span:last-child { text-align: right; }
+.profile li .ok { color: var(--accent2); }
 
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); overflow: hidden; margin-bottom: 20px; }
 .stats div { padding: 20px 22px; border-right: 1px solid var(--line); }
 .stats div:last-child { border-right: 0; }
-.stats b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(24px, 4vw, 34px); color: var(--accent); line-height: 1.1; }
-.stats span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.stats b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.2vw, 28px); color: var(--accent); line-height: 1.1; }
+.stats span { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+.mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.mini-card { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); text-decoration: none; transition: border-color .2s, transform .2s; min-width: 0; }
+.mini-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.mini-card b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; margin: 2px 0 4px; }
+.mini-card .d { color: var(--muted); font-size: 14px; }
+.home-sub { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2); margin: 28px 0 14px; }
 
 section { padding-block: 56px; border-top: 1px solid var(--line); }
 h2 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 32px; text-wrap: balance; }
@@ -153,9 +162,6 @@ h3.sub { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .skill-card { padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); min-width: 0; }
 .skill-card .label { color: var(--accent2); margin-bottom: 14px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.chips li { font-family: var(--mono); font-size: 13px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); background: rgba(255,255,255,.03); transition: border-color .2s, color .2s; }
-.chips li:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Contact */
 .contact h2 { font-size: clamp(32px, 7vw, 64px); }
@@ -163,9 +169,11 @@ h3.sub { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-
 .mail code { font-family: var(--mono); font-size: clamp(14px, 3.6vw, 20px); padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); user-select: all; overflow-wrap: anywhere; min-width: 0; }
 .copy { font-family: var(--mono); font-size: 13px; cursor: pointer; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--fg); }
 .copy:hover { border-color: var(--muted); }
-.social { display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: var(--mono); font-size: 14px; }
-.social a { color: var(--muted); }
-.social a:hover { color: var(--accent); }
+.reach { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.reach-item { padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); min-width: 0; }
+.reach-item .rl { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.reach-item a { font-family: var(--mono); font-size: 15px; text-decoration: none; color: var(--fg); overflow-wrap: anywhere; }
+.reach-item a:hover { color: var(--accent); }
 .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .svc { padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .svc h4 { font-family: var(--display); font-weight: 600; font-size: 18px; margin: 0 0 6px; }
@@ -186,7 +194,6 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-family: var(
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 16px 24px; }
-  .code pre { font-size: 12px; }
 }
 @media (max-width: 720px) {
   .about { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -194,7 +201,9 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-family: var(
   .project { padding: 22px; }
   .feat { grid-template-columns: minmax(0, 1fr); }
   .tl-item { grid-template-columns: minmax(0, 1fr); padding: 20px; }
-  .stats div { padding: 16px 14px; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stats div { padding: 16px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .stats div:last-child { border-bottom: 0; }
 }
 @media (max-width: 360px) {
   .dock { gap: 2px; }
@@ -202,9 +211,9 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-family: var(
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bg .glow, .chip::before { animation: none; }
+  .bg .glow { animation: none; }
   .view.enter { animation: none; }
-  .project, .btn, .dock a, .chips li { transition: none; }
+  .project, .btn, .dock a, .chips li, .mini-card { transition: none; }
 }
 </style>
 </head>
@@ -221,37 +230,46 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-family: var(
 <div class="wrap">
   <nav class="top" aria-label="Site">
     <a class="mark" href="#home">Allan Mwanga_Hub</a>
-    <span class="chip">Open to freelance work</span>
+    <a class="gh" href="https://github.com/aliwanga" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
 
   <!-- HOME -->
   <div class="view" id="home" data-view="home">
     <header class="hero">
       <div>
-        <p class="eyebrow"><span>Full-stack developer</span><span>/</span><span>Freelancer</span></p>
+        <p class="eyebrow"><span>Full-stack developer</span><span>/</span><span>ACPS HUB</span></p>
         <h1>Allan<br>Mwanga<span>.</span></h1>
-        <p class="lede">I build <b>practical web apps</b> that work on any device, even offline. From student tools to billing dashboards for small businesses, I turn everyday problems into software people use.</p>
+        <p class="lede">I build <b>reliable, user-focused web applications</b>. I turn real-world problems into clean, dependable software that works on any device, even offline.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">See my work</a>
           <a class="btn" href="#contact">Get in touch</a>
         </div>
       </div>
-      <div class="code" aria-hidden="true">
-        <div class="code-bar"><i></i><i></i><i></i><span>allan.js</span></div>
-<pre><code><span class="k">const</span> allan = {
-  <span class="p">role</span>: <span class="s">"Full-stack dev"</span>,
-  <span class="p">brand</span>: <span class="s">"ACPS HUB"</span>,
-  <span class="p">builds</span>: [<span class="s">"apps"</span>, <span class="s">"PWAs"</span>],
-  <span class="p">speaks</span>: [<span class="s">"English"</span>, <span class="s">"Kiswahili"</span>],
-  <span class="p">openToWork</span>: <span class="k">true</span>,
-};</code></pre>
-      </div>
+      <aside class="profile" aria-label="Quick profile">
+        <div class="profile-top">
+          <div class="avatar" aria-hidden="true">AM</div>
+          <div><p class="pname">Allan Mwanga</p><p class="prole">Full-stack developer</p></div>
+        </div>
+        <ul>
+          <li><span>Builds</span><span>Web apps and dashboards</span></li>
+          <li><span>Brand</span><span>ACPS HUB</span></li>
+          <li><span>Languages</span><span>English, Kiswahili</span></li>
+          <li><span>Approach</span><span class="ok">Practical and reliable</span></li>
+        </ul>
+      </aside>
     </header>
 
     <div class="stats">
-      <div><b>3</b><span>live web apps</span></div>
-      <div><b>PWA</b><span>installable, works offline</span></div>
-      <div><b>EN / SW</b><span>English and Kiswahili</span></div>
+      <div><b>Practical</b><span>Software shaped around real, everyday problems.</span></div>
+      <div><b>Reliable</b><span>Careful validation, offline support and clean code.</span></div>
+      <div><b>Accessible</b><span>Fast, responsive apps that work on any device.</span></div>
+    </div>
+
+    <p class="home-sub">Latest work</p>
+    <div class="mini">
+      <a class="mini-card" href="#projects"><span class="kind">Data and machine learning</span><b>ACPS-HUB Football Predictor</b><span class="d">Match probabilities and daily forecasts.</span></a>
+      <a class="mini-card" href="#projects"><span class="kind">Business dashboard</span><b>Azani ISP System</b><span class="d">Customers, payments and billing in one place.</span></a>
+      <a class="mini-card" href="#projects"><span class="kind">Student app</span><b>ACPS Student Portal</b><span class="d">Grades, timetable, budget and study tools.</span></a>
     </div>
 
     <div class="brand-card">
@@ -263,18 +281,17 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-family: var(
   <!-- ABOUT -->
   <section class="view" id="about" data-view="about">
     <p class="label">About</p>
-    <h2>Small-time developer, real-world solutions.</h2>
+    <h2>Reliable software for real-world problems.</h2>
     <div class="about">
       <div>
-        <p>I'm Allan, a full-stack developer and freelancer who loves the moment a messy, manual process becomes a clean app that just works.</p>
+        <p>I'm Allan, a full-stack developer who loves the moment a messy, manual process becomes a clean app that just works.</p>
         <p>I enjoy the craft side of the web: validation that catches mistakes early, responsive layouts, offline support, and interfaces that feel quick. Under the ACPS HUB brand, I build tools aimed at helping everyday communities through technology.</p>
       </div>
       <dl class="facts">
         <div><dt>role</dt><dd>Full-stack developer</dd></div>
-        <div><dt>work</dt><dd>Freelance</dd></div>
-        <div><dt>studied</dt><dd>Computer Science, JKUAT</dd></div>
+        <div><dt>brand</dt><dd>ACPS HUB</dd></div>
         <div><dt>languages</dt><dd>English, Kiswahili</dd></div>
-        <div><dt>status</dt><dd class="status">Open to work</dd></div>
+        <div><dt>focus</dt><dd class="status">User-focused software</dd></div>
       </dl>
     </div>
 
@@ -389,8 +406,10 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-family: var(
       <code id="email">allanmwanga18@gmail.com</code>
       <button class="copy" id="copy" type="button">Copy email</button>
     </div>
-    <div class="social">
-      <a href="https://github.com/aliwanga" target="_blank" rel="noopener">github.com/aliwanga ↗</a>
+    <div class="reach">
+      <div class="reach-item"><span class="rl">Phone</span><a href="tel:+254725796419">+254 725 796 419</a></div>
+      <div class="reach-item"><span class="rl">Instagram</span><a href="https://instagram.com/mwanga_18" target="_blank" rel="noopener">@mwanga_18 ↗</a></div>
+      <div class="reach-item"><span class="rl">GitHub</span><a href="https://github.com/aliwanga" target="_blank" rel="noopener">github.com/aliwanga ↗</a></div>
     </div>
 
     <h3 class="sub">What I can build for you</h3>
